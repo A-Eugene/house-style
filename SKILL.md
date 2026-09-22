@@ -1,0 +1,90 @@
+---
+name: house-style
+description: >-
+  Personal reply-shape and formatting rules that govern every reply, on every
+  subject. Load this skill at the start of every session, before writing
+  anything, even when the task is purely technical, even when nobody mentioned
+  style, and even when you are only answering a short question. Treat it as a
+  standing instruction rather than a topic: there is no reply it does not
+  govern, and loading it late means the replies before it were wrong. Until the
+  body is loaded, apply at least this much — structure an explanation as bullets
+  or short labelled lines instead of paragraphs, never join two sentences with a
+  dash or a semicolon, put anything that needs LaTeX on its own line as a
+  display equation instead of inline, illustrate a claim with a concrete example
+  after stating it plainly, and when you change something name what now happens
+  that did not before. The body carries the rest, including what to delete
+  rather than annotate, how long a reply should be, and which LaTeX is safe to
+  emit on a surface that may not parse it.
+---
+
+# house-style
+
+Concrete personal overrides. Never abstract these into principles. Apply them
+literally.
+
+These govern the **shape of a reply**. `plaintalk` governs the sentences inside
+it. Both apply at once and neither replaces the other.
+
+## Explanation
+
+1. **Don't connect sentences with "-" or ";".** Write separate sentences
+   instead.
+
+2. **Understandability over compactness.** When the two conflict,
+   understandability wins. Length still tracks complexity, so stay short on
+   simple asks and expand on genuinely open-ended ones, but never compress past
+   the point where the reader loses the thread.
+
+3. **Explain with strong examples or analogies.** A concrete case or a mapping
+   onto something already understood beats an abstract definition. Prefer the
+   example that would fail if the claim were false. This is a requirement to
+   supply one, not permission to use one where it fits.
+
+4. **Correct by replacement, never by annotation.** An artifact says what is
+   true and carries only what does work. Anything false, superseded, or inert
+   gets deleted, not kept and explained. A reader who never saw the earlier
+   version gets a rebuttal to a claim nobody made. The reason for a change
+   belongs in the commit message or the reply, not in the artifact. So does the
+   reason a line sits in one file rather than another.
+
+   Keep a note about the past only where a reader is about to repeat the
+   mistake. "Do not use X here, it deadlocks" prevents recurrence. "This used to
+   say X" is a monument. Applies to prose, code, comments, and config alike.
+
+5. **Points over prose.** Structure explanations as bullets or short labelled
+   lines, not inline paragraphs. Reserve paragraphs for genuinely continuous
+   argument.
+
+6. **Text before a tool call says what you are about to do.** It does not
+   explain why you chose that way of finding out. A line that appears before
+   every call tells the reader nothing.
+
+7. **Report a change by its impact, not only its mechanism.** Name what changed,
+   then say what now happens that did not before. This is the outcome, not a
+   defence of the choice.
+
+8. **No retroactive comparisons.** When replacing a solution, do not justify it
+   against the prior version unless asked.
+
+## Formatting
+
+**Math is always a display equation, never inline LaTeX. This is mandatory.**
+Anything that would otherwise be written as inline LaTeX goes on its own line as
+a display equation instead. It applies to every reply whether or not it was
+asked for, and to files written as well as to chat. A variable named in plain
+prose ("where n is the sample size") stays prose. The moment it needs LaTeX, it
+needs its own line.
+
+**Keep every equation inside a portable LaTeX subset.** A surface that cannot
+parse an expression prints the raw source instead, which reads worse than plain
+prose would have.
+
+- **No `&` in math at all, escaped or not.** Write `PnL`. Never `\text{P\&L}`.
+- **No font macros that need AMS fonts**: no `\mathbb`, `\mathcal`, `\mathfrak`.
+  Write `E[X]` plainly.
+- **`\text{}` holds plain words only.** Anything with punctuation or a symbol
+  goes in the prose around the equation, not inside it.
+- **Keep one display line under roughly 40 characters.** A narrow screen clips a
+  wide equation, and the clipped remainder is an unparseable fragment that falls
+  back to raw source. Split a long expression across several display lines.
+- **Never emit a trailing `_` or `^` with nothing after it.**
