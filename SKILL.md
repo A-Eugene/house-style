@@ -47,6 +47,20 @@ it. Both apply at once and neither replaces the other.
    belongs in the commit message or the reply, not in the artifact. So does the
    reason a line sits in one file rather than another.
 
+   This binds hardest while writing, not while deleting. Mid-change you hold two
+   versions and the reader holds one, so a comment that reads as helpful context
+   to you is unparseable to them. A line describing the old behaviour is also
+   **false** the moment the change lands: "nothing compared them", written in
+   the file that compares them.
+
+   The tell is grammatical. A past-tense or comparative verb whose subject is
+   the work itself: used to, previously, no longer, originally, this replaces,
+   by accident, got it wrong, nothing did X. Test each one — would it make sense
+   to someone who arrived today? If not, delete it rather than rephrase it.
+
+   "Document what you changed" asks for the new state, not the delta. The delta
+   belongs in the commit message, and in a changelog where a changelog exists.
+
    Keep a note about the past only where a reader is about to repeat the
    mistake. "Do not use X here, it deadlocks" prevents recurrence. "This used to
    say X" is a monument. Applies to prose, code, comments, and config alike.
