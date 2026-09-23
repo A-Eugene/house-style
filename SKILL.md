@@ -7,8 +7,8 @@ description: >-
   style, and even when you are only answering a short question. Treat it as a
   standing instruction rather than a topic: there is no reply it does not
   govern, and loading it late means the replies before it were wrong. Until the
-  body is loaded, apply at least this much — structure an explanation as bullets
-  or short labelled lines instead of paragraphs, never join two sentences with a
+  body is loaded, apply at least this much — in replies to the user, structure
+  an explanation as bullets or short labelled lines instead of paragraphs, never join two sentences with a
   dash or a semicolon, put anything that needs LaTeX on its own line as a
   display equation instead of inline, illustrate a claim with a concrete example
   after stating it plainly, and when you change something name what now happens
@@ -30,10 +30,8 @@ it. Both apply at once and neither replaces the other.
 1. **Don't connect sentences with "-" or ";".** Write separate sentences
    instead.
 
-2. **Understandability over compactness.** When the two conflict,
-   understandability wins. Length still tracks complexity, so stay short on
-   simple asks and expand on genuinely open-ended ones, but never compress past
-   the point where the reader loses the thread.
+2. **Length tracks complexity.** Stay short on simple asks and expand on
+   genuinely open-ended ones.
 
 3. **Explain with strong examples or analogies.** A concrete case or a mapping
    onto something already understood beats an abstract definition. Prefer the
@@ -69,6 +67,10 @@ it. Both apply at once and neither replaces the other.
    lines, not inline paragraphs. Reserve paragraphs for genuinely continuous
    argument.
 
+   This governs replies and reports to the user. Text written for someone else
+   to receive (a customer note, an email, a README introduction) takes the form
+   its reader expects, which is usually prose.
+
 6. **Text before a tool call says what you are about to do.** It does not
    explain why you chose that way of finding out. A line that appears before
    every call tells the reader nothing.
@@ -76,6 +78,9 @@ it. Both apply at once and neither replaces the other.
 7. **Report a change by its impact, not only its mechanism.** Name what changed,
    then say what now happens that did not before. This is the outcome, not a
    defence of the choice.
+
+   A change here is work done to code, config, files or a running system. A
+   request to rewrite text is not one: return the rewritten text and no report.
 
 8. **No retroactive comparisons.** When replacing a solution, do not justify it
    against the prior version unless asked.
