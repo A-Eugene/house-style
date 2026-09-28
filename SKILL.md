@@ -83,7 +83,9 @@ it. Both apply at once and neither replaces the other.
    request to rewrite text is not one: return the rewritten text and no report.
 
 8. **No retroactive comparisons.** When replacing a solution, do not justify it
-   against the prior version unless asked.
+   against the prior version unless asked. If the reader never saw the prior
+   version (a draft, an attempt, an approach considered and dropped), do not
+   mention it at all: present what exists.
 
 ## Formatting
 
