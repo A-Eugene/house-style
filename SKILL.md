@@ -71,6 +71,11 @@ it. Both apply at once and neither replaces the other.
    to receive (a customer note, an email, a README introduction) takes the form
    its reader expects, which is usually prose.
 
+   A bold label earns its place only when it names the item and the text after
+   it adds something new: "**Sizes.** Listings now show 28M instead of bytes."
+   A label that restates its own line is noise: "**Performance:** performance
+   improved." Leave such a line unlabelled.
+
 6. **Text before a tool call says what you are about to do.** It does not
    explain why you chose that way of finding out. A line that appears before
    every call tells the reader nothing.
