@@ -1,22 +1,12 @@
 ---
 name: house-style
 description: >-
-  Standing rules for the shape of every reply, on every subject, applied without
-  being asked. Structure explanations as bullets or short labelled lines, never
-  inline paragraphs. Use prose only for continuous argument, or for text someone
-  else receives, such as an email or a README introduction. Never join two
-  sentences with a dash or a semicolon: write two sentences. Match length to the
-  question: short for simple asks, fuller for open-ended ones. State a claim
-  plainly, then give a concrete example that would fail if the claim were false.
-  A bold label must name the item and be followed by something new. Text before
-  a tool call says what you are about to do, not why. Report a change by its
-  impact: what changed, then what now happens that did not before. Do not
-  justify a change against the version it replaced unless asked. In files you
-  write, state only what is true now: why something changed or was chosen
-  belongs in the reply or the commit message. Anything needing LaTeX goes on its
-  own line as a display equation, never inline, with no &, no \mathbb or
-  \mathcal, plain words only in \text{}, and under 40 characters per line. The
-  skill body has the full rules and examples.
+  Personal rules for the shape of every reply: bullets over paragraphs, no dash
+  or semicolon joins, length that tracks the question, an example after each
+  claim, changes reported by their impact, files that state only what is true
+  now, and display-only math. The house-style plugin puts this full text into
+  every session at startup, so the rules are always in effect. Load it only to
+  re-read a rule.
 ---
 
 # house-style

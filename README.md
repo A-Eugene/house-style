@@ -15,9 +15,11 @@ sentences inside the reply. Both are always-on. Neither replaces the other.
 ./install.sh
 ```
 
+`install.sh` copies the skill into `~/.claude/skills/house-style`. That folder is
+also a plugin (`house-style@skills-dir`) whose startup hook puts the whole skill
+into every session, so the rules apply without the skill being called.
+
 On claude.ai, upload the repository ZIP under Settings → Capabilities → Skills.
-An uploaded skill syncs back down to any Claude Code host signed into the same
-account, so do not also run `install.sh` there.
 
 ## claude.ai
 

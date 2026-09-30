@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Claude Code: copy the skill into ~/.claude/skills. Copies, never symlinks.
+# Claude Code: install the skill as a plugin in its own skills folder. The
+# folder is both the skill and a plugin (.claude-plugin/plugin.json), and the
+# plugin's startup hook puts the skill's text into every session. Copies,
+# never symlinks. Takes effect in the next session, or after /reload-plugins.
 set -eu; cd "$(dirname "$0")"
-mkdir -p ~/.claude/skills/house-style && cp SKILL.md ~/.claude/skills/house-style/SKILL.md
-echo "installed: ~/.claude/skills/house-style/SKILL.md"
+dest=~/.claude/skills/house-style
+mkdir -p "$dest"
+cp -r SKILL.md .claude-plugin hooks "$dest"/
+echo "installed: $dest (skill and plugin house-style@skills-dir)"
 echo "claude.ai: upload the repo ZIP under Settings > Capabilities > Skills"
