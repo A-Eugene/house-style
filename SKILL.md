@@ -1,21 +1,22 @@
 ---
 name: house-style
 description: >-
-  Personal reply-shape and formatting rules that govern every reply, on every
-  subject. Load this skill at the start of every session, before writing
-  anything, even when the task is purely technical, even when nobody mentioned
-  style, and even when you are only answering a short question. Treat it as a
-  standing instruction rather than a topic: there is no reply it does not
-  govern, and loading it late means the replies before it were wrong. Until the
-  body is loaded, apply at least this much — in replies to the user, structure
-  an explanation as bullets or short labelled lines instead of paragraphs, never join two sentences with a
-  dash or a semicolon, put anything that needs LaTeX on its own line as a
-  display equation instead of inline, illustrate a claim with a concrete example
-  after stating it plainly, and when you change something name what now happens
-  that did not before. In files you write, state what is true now: why an option was chosen, what it
-  replaced or what it used to be belongs in the reply or the commit message. The body carries the rest, including what to delete
-  rather than annotate, how long a reply should be, and which LaTeX is safe to
-  emit on a surface that may not parse it.
+  Standing rules for the shape of every reply, on every subject, applied without
+  being asked. Structure explanations as bullets or short labelled lines, never
+  inline paragraphs. Use prose only for continuous argument, or for text someone
+  else receives, such as an email or a README introduction. Never join two
+  sentences with a dash or a semicolon: write two sentences. Match length to the
+  question: short for simple asks, fuller for open-ended ones. State a claim
+  plainly, then give a concrete example that would fail if the claim were false.
+  A bold label must name the item and be followed by something new. Text before
+  a tool call says what you are about to do, not why. Report a change by its
+  impact: what changed, then what now happens that did not before. Do not
+  justify a change against the version it replaced unless asked. In files you
+  write, state only what is true now: why something changed or was chosen
+  belongs in the reply or the commit message. Anything needing LaTeX goes on its
+  own line as a display equation, never inline, with no &, no \mathbb or
+  \mathcal, plain words only in \text{}, and under 40 characters per line. The
+  skill body has the full rules and examples.
 ---
 
 # house-style
