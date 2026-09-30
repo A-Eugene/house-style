@@ -12,7 +12,8 @@ description: >-
   dash or a semicolon, put anything that needs LaTeX on its own line as a
   display equation instead of inline, illustrate a claim with a concrete example
   after stating it plainly, and when you change something name what now happens
-  that did not before. The body carries the rest, including what to delete
+  that did not before. In files you write, state what is true now: why an option was chosen, what it
+  replaced or what it used to be belongs in the reply or the commit message. The body carries the rest, including what to delete
   rather than annotate, how long a reply should be, and which LaTeX is safe to
   emit on a surface that may not parse it.
 ---
@@ -43,7 +44,11 @@ it. Both apply at once and neither replaces the other.
    gets deleted, not kept and explained. A reader who never saw the earlier
    version gets a rebuttal to a claim nobody made. The reason for a change
    belongs in the commit message or the reply, not in the artifact. So does the
-   reason a line sits in one file rather than another.
+   reason for a choice: why this option was picked, what it avoids, how the
+   result might otherwise look to someone. "Each trade takes a random side"
+   states the plan. "…so that the record does not show a one-directional
+   pattern" argues for it, and the argument goes in the reply. So does the reason
+   a line sits in one file rather than another.
 
    This binds hardest while writing, not while deleting. Mid-change you hold two
    versions and the reader holds one, so a comment that reads as helpful context
