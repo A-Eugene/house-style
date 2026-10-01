@@ -1,0 +1,13 @@
+{
+  "name": "house-style",
+  "owner": {
+    "name": "A-Eugene"
+  },
+  "plugins": [
+    {
+      "name": "house-style",
+      "source": "./",
+      "description": "Rules for the shape of every reply, always in effect."
+    }
+  ]
+}

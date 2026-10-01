@@ -28,3 +28,16 @@ claude.ai has no hooks, so its preferences box carries the rules as text.
 first-principled trigger from the installed skills. Paste its output into
 Settings > Profile > personal preferences, and run it again after either skill
 changes.
+
+## Where it works
+
+| Surface | How | Always on? |
+|---|---|---|
+| Claude Code, this machine | `./install.sh` (the folder loads as `house-style@skills-dir`) | Yes, through the plugin's startup hook |
+| Claude Code, any machine | `claude plugin marketplace add A-Eugene/house-style` then `claude plugin install house-style@house-style` | Yes |
+| claude.ai account | Customize › Plugins › Add › Add marketplace › `A-Eugene/house-style` | Cowork: yes. Chat: the skill loads on demand, because chat ignores hooks. Claude Code signed into the account: yes, synced |
+| Codex | `./install.sh --codex` writes a marked block into `~/.codex/AGENTS.md` | Yes |
+| Gemini CLI | `gemini extensions install https://github.com/A-Eugene/house-style` (context file `SKILL.md`) | Yes, untested |
+
+Install it one way per machine. A plugin added to the claude.ai account also syncs
+into Claude Code there, and a second copy would put the same text in twice.
