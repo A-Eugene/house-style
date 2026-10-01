@@ -1,1 +1,0 @@
-house-style: always on, put in context at session start by the house-style plugin. This is the full skill, already loaded

@@ -4,9 +4,8 @@ description: >-
   Personal rules for the shape of every reply: bullets over paragraphs, no dash
   or semicolon joins, length that tracks the question, an example after each
   claim, changes reported by their impact, files that state only what is true
-  now, and display-only math. The house-style plugin puts this full text into
-  every session at startup, so the rules are always in effect. Load it only to
-  re-read a rule.
+  now, and display-only math. Load it at the start of every turn in which it is
+  not already loaded, whatever the task.
 ---
 
 # house-style

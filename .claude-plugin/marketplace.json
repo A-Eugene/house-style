@@ -7,7 +7,7 @@
     {
       "name": "house-style",
       "source": "./",
-      "description": "Rules for the shape of every reply, always in effect."
+      "description": "Rules for the shape of every reply, loaded every turn."
     }
   ]
 }
