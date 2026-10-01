@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Print the text for claude.ai's preferences box, built from the installed
 # skills, so claude.ai and Claude Code follow one version of the rules.
-# Claude Code gets the same text from the style-inject hook. claude.ai has no
-# hooks, and the preferences box is the only text every chat is sure to see.
+# claude.ai has no hooks, and the preferences box is the only text every chat
+# is sure to see.
 #
 #   ./build-preferences.sh > preferences.txt      then paste it into
 #   claude.ai > Settings > Profile > personal preferences

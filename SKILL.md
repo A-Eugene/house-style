@@ -4,7 +4,8 @@ description: >-
   Personal rules for the shape of every reply: bullets over paragraphs, no dash
   or semicolon joins, length that tracks the question, an example after each
   claim, changes reported by their impact, files that state only what is true
-  now, and display-only math. Load it at the start of every turn in which it is
+  now, interfaces that carry labels and data but no explanatory copy, and
+  display-only math. Load it at the start of every turn in which it is
   not already loaded, whatever the task.
 ---
 
@@ -13,8 +14,9 @@ description: >-
 Concrete personal overrides. Never abstract these into principles. Apply them
 literally.
 
-These govern the **shape of a reply**. `plaintalk` governs the sentences inside
-it. Both apply at once and neither replaces the other.
+These govern the **shape of a reply**, of the files you write, and of the text
+in an interface you build. `plaintalk` governs the sentences inside them. Both
+apply at once and neither replaces the other.
 
 ## Explanation
 
@@ -86,6 +88,25 @@ it. Both apply at once and neither replaces the other.
    against the prior version unless asked. If the reader never saw the prior
    version (a draft, an attempt, an approach considered and dropped), do not
    mention it at all: present what exists.
+
+## Interfaces
+
+9. **An interface does not explain itself.** A feature's name is its whole
+   explanation, and the people using it already know the job. Never stack
+   layers under a name: no subheading that restates it, no sentence saying what
+   the feature does, no footer saying how it works, no guide text walking
+   through the steps. A panel titled "Price Alerts" gets its alerts and its
+   controls. It does not get "Get notified when prices move" under the title,
+   "Set a target price and you'll be alerted when it's reached" below that, and
+   "How it works: we compare the latest price with your target" at the bottom.
+   Delete "Pilih cabang tujuan. Cabang terdekat dipilih otomatis dari alamat
+   kirim." The select already shows the branch and its distance.
+
+   Keep only text that carries what the screen does not already show: an
+   error, a count, a date, a sender, or what an action will destroy or
+   interrupt that its label does not say. Test each string: if it would still
+   be true of a different screen, or if the user could write it themselves
+   after one look, it goes.
 
 ## Formatting
 
