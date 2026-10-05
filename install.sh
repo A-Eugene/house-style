@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # Claude Code: copy the skill into its own folder under ~/.claude/skills.
-# The folder is also a plugin (.claude-plugin/plugin.json) so a claude.ai
-# account can install it from this repo. Copies, never symlinks.
+# Copies, never symlinks.
 set -eu; cd "$(dirname "$0")"
 dest=~/.claude/skills/house-style
 mkdir -p "$dest"
-cp -r SKILL.md .claude-plugin "$dest"/
-rm -rf "$dest/hooks"
-echo "installed: $dest (skill and plugin house-style@skills-dir)"
+cp SKILL.md "$dest"/
+rm -rf "$dest/hooks" "$dest/.claude-plugin"
+echo "installed: $dest"
 
 # Codex always reads ~/.codex/AGENTS.md. --codex writes this skill there as a
 # marked block, which a later install replaces in place.
@@ -30,4 +29,4 @@ open(path, "w").write(new)
 print(f"installed: {name} block in {path}")
 CODEX
 fi
-echo "claude.ai: upload the repo ZIP under Settings > Capabilities > Skills"
+echo "claude.ai: download the GitHub zip (Code > Download ZIP) and upload it under Settings > Customize > Skills"
