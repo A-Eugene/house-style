@@ -8,9 +8,36 @@ cp SKILL.md "$dest"/
 rm -rf "$dest/hooks" "$dest/.claude-plugin"
 echo "installed: $dest"
 
+# --hooks also installs retroactive-guard.sh, which warns when text written into a
+# file narrates a change instead of stating what is true now (rule 4), and
+# registers it in ~/.claude/settings.json. It replaces any earlier registration of
+# the same script and leaves every other hook alone.
+if [[ " $* " == *" --hooks "* ]]; then
+  mkdir -p "$dest/hooks"
+  cp hooks/retroactive-guard.sh "$dest/hooks/"
+  chmod +x "$dest/hooks/retroactive-guard.sh"
+  /usr/bin/env python3 - "$HOME/.claude/settings.json" "$dest/hooks/retroactive-guard.sh" <<'HOOKS'
+import json, os, shutil, sys
+path, cmd = sys.argv[1:3]
+d = json.load(open(path)) if os.path.exists(path) else {}
+if os.path.exists(path):
+    shutil.copy(path, path + ".bak-house-style")
+hooks = d.setdefault("hooks", {})
+for event in list(hooks):
+    for entry in hooks[event]:
+        entry["hooks"] = [h for h in entry.get("hooks", []) if not h.get("command", "").endswith("retroactive-guard.sh")]
+    hooks[event] = [e for e in hooks[event] if e["hooks"]]
+hook = {"type": "command", "command": cmd}
+hooks.setdefault("PreToolUse", []).append({"matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash", "hooks": [hook]})
+hooks.setdefault("PostToolUse", []).append({"matcher": "Bash", "hooks": [hook]})
+json.dump(d, open(path, "w"), indent=2)
+print(f"registered: {cmd} in {path}")
+HOOKS
+fi
+
 # Codex always reads ~/.codex/AGENTS.md. --codex writes this skill there as a
 # marked block, which a later install replaces in place.
-if [ "${1:-}" = "--codex" ]; then
+if [[ " $* " == *" --codex "* ]]; then
   /usr/bin/env python3 - "${CODEX_HOME:-$HOME/.codex}/AGENTS.md" "house-style" "SKILL.md" <<'CODEX'
 import os, re, sys
 path, name, src = sys.argv[1:4]
@@ -30,3 +57,5 @@ print(f"installed: {name} block in {path}")
 CODEX
 fi
 echo "claude.ai: download the GitHub zip (Code > Download ZIP) and upload it under Settings > Customize > Skills"
+echo "To load it reliably, add this line to the \"Skills to load\" block in ~/.claude/CLAUDE.md:"
+echo "- plaintalk and house-style: every turn."

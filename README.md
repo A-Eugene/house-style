@@ -18,6 +18,10 @@ sentences inside the reply. Both are always-on. Neither replaces the other.
 `install.sh` copies the skill into `~/.claude/skills/house-style`. Then add the
 load block from "Where it works" to your global instructions.
 
+`./install.sh --hooks` also installs `hooks/retroactive-guard.sh` and registers it
+in `~/.claude/settings.json`. It warns when text written into a file narrates a
+change instead of stating what is true now, which is rule 4.
+
 On claude.ai, zip a folder named `house-style` that holds `SKILL.md`, and upload it
 under Settings › Customize › Skills.
 
