@@ -23,4 +23,4 @@ echo
 echo "For substantial work (a design, an analysis, a choice between options, a"
 echo "decision that is costly to reverse, or a short verdict question such as"
 echo "\"is X safe\"), load the first-principled skill before proposing an approach."
-echo "Skip it for mechanical edits and lookups, and when you are Claude Opus 5.5."
+echo "Skip it for mechanical edits and lookups."
