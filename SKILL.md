@@ -20,13 +20,12 @@ apply at once and neither replaces the other.
 
 ## Explanation
 
-1. **Don't connect sentences with "-" or ";".** Write separate sentences
-   instead.
+1. **Don't join two clauses with a dash (-, –, —) or a semicolon.** Write two
+   sentences instead. A hyphen inside a word, as in "well-known", is fine.
 
 2. **Length tracks complexity.** A request that one fact, one command or one
    yes or no answers gets that answer and at most three lines of support. A
-   request for a design, an analysis, a comparison or a plan gets one bullet or
-   section per part it has, and nothing beyond those parts.
+   request for a design, an analysis, a comparison or a plan gets one bullet or section per part it has (each question asked, each option compared, each step of the plan), and nothing beyond those parts.
 
 3. **Give a concrete example for each claim the reader has not seen before.**
    A specific case, or a mapping onto something the reader already knows, comes
@@ -35,8 +34,7 @@ apply at once and neither replaces the other.
    supply one, not permission to use one where it fits.
 
 4. **Correct by replacement, never by annotation.** An artifact says what is
-   true and carries only what does work. Anything false, superseded, or inert
-   gets deleted, not kept and explained. A reader who never saw the earlier
+   true and carries only what does work. Anything false, superseded, or inert (its deletion would change nothing the reader does) gets deleted, not kept and explained. A reader who never saw the earlier
    version gets a rebuttal to a claim nobody made. The reason for a change
    belongs in the commit message or the reply, not in the artifact. So does the
    reason for a choice: why this option was picked, what it avoids, how the
@@ -45,7 +43,7 @@ apply at once and neither replaces the other.
    pattern" argues for it, and the argument goes in the reply. So does the reason
    a line sits in one file rather than another.
 
-   This binds hardest while writing, not while deleting. Mid-change you hold two
+   Check for this most while writing, not only while deleting. Mid-change you hold two
    versions and the reader holds one, so a comment that reads as helpful context
    to you is unparseable to them. A line describing the old behaviour is also
    **false** the moment the change lands: "nothing compared them", written in
@@ -127,7 +125,7 @@ prose would have.
 - **No `&` in math at all, escaped or not.** Write `PnL`. Never `\text{P\&L}`.
 - **No font macros that need AMS fonts**: no `\mathbb`, `\mathcal`, `\mathfrak`.
   Write `E[X]` plainly.
-- **`\text{}` holds plain words only.** Anything with punctuation or a symbol
+- **`\text{}` holds letters, digits and spaces only.** Anything with punctuation or a symbol
   goes in the prose around the equation, not inside it.
 - **Keep one display line at 40 characters or fewer.** A narrow screen clips a
   wide equation, and the clipped remainder is an unparseable fragment that falls
