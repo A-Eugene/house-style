@@ -103,8 +103,8 @@ def report(found, event_name):
       "either to parse is noise, and one describing the old behaviour is FALSE once the "
       "change lands. The reason for a change or a choice belongs in the commit message or "
       "the reply, not in the artifact. Being asked to document what you changed asks for the "
-      "new STATE, not the delta. Keep a past-tense note ONLY where a reader is about to repeat "
-      "the mistake: \"do not use X here, it deadlocks\" prevents recurrence. Test each flagged "
+      "new STATE, not the delta. Keep a past-tense note ONLY when it tells the reader not to do "
+      "something and says why: \"do not use X here, it deadlocks\". Test each flagged "
       "line: would it make sense to someone who arrived today? If not, delete it rather than "
       "rephrase it.")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": event_name, "additionalContext": msg}}))

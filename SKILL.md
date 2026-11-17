@@ -23,11 +23,14 @@ apply at once and neither replaces the other.
 1. **Don't connect sentences with "-" or ";".** Write separate sentences
    instead.
 
-2. **Length tracks complexity.** Stay short on simple asks and expand on
-   genuinely open-ended ones.
+2. **Length tracks complexity.** A request that one fact, one command or one
+   yes or no answers gets that answer and at most three lines of support. A
+   request for a design, an analysis, a comparison or a plan gets one bullet or
+   section per part it has, and nothing beyond those parts.
 
-3. **Explain with strong examples or analogies.** A concrete case or a mapping
-   onto something already understood beats an abstract definition. Prefer the
+3. **Give a concrete example for each claim the reader has not seen before.**
+   A specific case, or a mapping onto something the reader already knows, comes
+   right after the claim. Prefer the
    example that would fail if the claim were false. This is a requirement to
    supply one, not permission to use one where it fits.
 
@@ -56,13 +59,13 @@ apply at once and neither replaces the other.
    "Document what you changed" asks for the new state, not the delta. The delta
    belongs in the commit message, and in a changelog where a changelog exists.
 
-   Keep a note about the past only where a reader is about to repeat the
-   mistake. "Do not use X here, it deadlocks" prevents recurrence. "This used to
-   say X" is a monument. Applies to prose, code, comments, and config alike.
+   Keep a note about the past only when it tells the reader not to do
+   something and says why: "Do not use X here, it deadlocks." "This used to say
+   X" tells the reader nothing to do, so it goes. Applies to prose, code, comments, and config alike.
 
 5. **Points over prose.** Structure explanations as bullets or short labelled
-   lines, not inline paragraphs. Reserve paragraphs for genuinely continuous
-   argument.
+   lines, not inline paragraphs. Use a paragraph only when each sentence depends
+   on the one before it, as in a derivation.
 
    This governs replies and reports to the user. Text written for someone else
    to receive (a customer note, an email, a README introduction) takes the form
@@ -126,7 +129,7 @@ prose would have.
   Write `E[X]` plainly.
 - **`\text{}` holds plain words only.** Anything with punctuation or a symbol
   goes in the prose around the equation, not inside it.
-- **Keep one display line under roughly 40 characters.** A narrow screen clips a
+- **Keep one display line at 40 characters or fewer.** A narrow screen clips a
   wide equation, and the clipped remainder is an unparseable fragment that falls
   back to raw source. Split a long expression across several display lines.
 - **Never emit a trailing `_` or `^` with nothing after it.**
