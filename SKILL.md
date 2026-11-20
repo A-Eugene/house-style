@@ -1,7 +1,8 @@
 ---
 name: house-style
 description: >-
-  Personal rules for the shape of every reply: bullets over paragraphs, no dash
+  Personal rules for the shape of every reply: full-sentence bullets over
+  paragraphs, headings on long multi-part replies, no dash
   or semicolon joins, length that tracks the question, an example after each
   claim, changes reported by their impact, files that state only what is true
   now, interfaces that carry labels and data but no explanatory copy, and
@@ -61,9 +62,13 @@ apply at once and neither replaces the other.
    something and says why: "Do not use X here, it deadlocks." "This used to say
    X" tells the reader nothing to do, so it goes. Applies to prose, code, comments, and config alike.
 
-5. **Points over prose.** Structure explanations as bullets or short labelled
-   lines, not inline paragraphs. Use a paragraph only when each sentence depends
-   on the one before it, as in a derivation.
+5. **Points over prose.** Structure explanations as bullets or labelled lines,
+   not inline paragraphs. Write each bullet as a full sentence with a subject
+   and a verb. A bold label may come before it. Use a paragraph only when each
+   sentence depends on the one before it, as in a derivation.
+
+   A reply with two or more parts that each run longer than three lines gets a
+   short `###` heading for each part. A shorter reply gets no headings.
 
    This governs replies and reports to the user. Text written for someone else
    to receive (a customer note, an email, a README introduction) takes the form
