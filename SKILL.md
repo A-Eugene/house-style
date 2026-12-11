@@ -5,8 +5,8 @@ description: >-
   paragraphs, headings on long multi-part replies, no dash
   or semicolon joins, length that tracks the question, an example after each
   claim, changes reported by their impact, files that state only what is true
-  now, interfaces that carry labels and data but no explanatory copy, and
-  display-only math. Load it at the start of every turn in which it is
+  now, and interfaces that carry labels and data but no explanatory copy.
+  Load it at the start of every turn in which it is
   not already loaded, whatever the task.
 ---
 
@@ -113,26 +113,3 @@ apply at once and neither replaces the other.
    interrupt that its label does not say. Test each string: if it would still
    be true of a different screen, or if the user could write it themselves
    after one look, it goes.
-
-## Formatting
-
-**Math is always a display equation, never inline LaTeX. This is mandatory.**
-Anything that would otherwise be written as inline LaTeX goes on its own line as
-a display equation instead. It applies to every reply whether or not it was
-asked for, and to files written as well as to chat. A variable named in plain
-prose ("where n is the sample size") stays prose. The moment it needs LaTeX, it
-needs its own line.
-
-**Keep every equation inside a portable LaTeX subset.** A surface that cannot
-parse an expression prints the raw source instead, which reads worse than plain
-prose would have.
-
-- **No `&` in math at all, escaped or not.** Write `PnL`. Never `\text{P\&L}`.
-- **No font macros that need AMS fonts**: no `\mathbb`, `\mathcal`, `\mathfrak`.
-  Write `E[X]` plainly.
-- **`\text{}` holds letters, digits and spaces only.** Anything with punctuation or a symbol
-  goes in the prose around the equation, not inside it.
-- **Keep one display line at 40 characters or fewer.** A narrow screen clips a
-  wide equation, and the clipped remainder is an unparseable fragment that falls
-  back to raw source. Split a long expression across several display lines.
-- **Never emit a trailing `_` or `^` with nothing after it.**

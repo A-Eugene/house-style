@@ -3,8 +3,7 @@
 Personal reply-shape and formatting rules, as a skill.
 
 Governs the shape of a reply: bullets over paragraphs, an example per claim,
-length that tracks complexity, corrections by replacement, and every equation on
-its own line in a portable LaTeX subset.
+length that tracks complexity, and corrections by replacement.
 
 Pairs with [plaintalk](https://github.com/A-Eugene/plaintalk), which governs the
 sentences inside the reply. Both are always-on. Neither replaces the other.
