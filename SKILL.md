@@ -37,7 +37,8 @@ apply at once and neither replaces the other.
 4. **Correct by replacement, never by annotation.** An artifact says what is
    true and carries only what does work. Anything false, superseded, or inert (its deletion would change nothing the reader does) gets deleted, not kept and explained. A reader who never saw the earlier
    version gets a rebuttal to a claim nobody made. The reason for a change
-   belongs in the commit message or the reply, not in the artifact. So does the
+   belongs in the commit message, or in the reply when rule 7 allows it, not in
+   the artifact. So does the
    reason for a choice: why this option was picked, what it avoids, how the
    result might otherwise look to someone. "Each trade takes a random side"
    states the plan. "…so that the record does not show a one-directional
@@ -85,19 +86,16 @@ apply at once and neither replaces the other.
 
 7. **Report a change by its impact, not only its mechanism.** Name what changed,
    then say what now happens that did not before. This is the outcome, not a
-   defence of the choice.
+   defence of the choice. Give the reason for the change only when the user asks
+   or must decide something because of it. Never mention a draft or an approach
+   the user did not see.
 
    A change here is work done to code, config, files or a running system. A
    request to rewrite text is not one: return the rewritten text and no report.
 
-8. **No retroactive comparisons.** When replacing a solution, do not justify it
-   against the prior version unless asked. If the reader never saw the prior
-   version (a draft, an attempt, an approach considered and dropped), do not
-   mention it at all: present what exists.
-
 ## Interfaces
 
-9. **An interface does not explain itself.** A feature's name is its whole
+8. **An interface does not explain itself.** A feature's name is its whole
    explanation, and the people using it already know the job. Never stack
    layers under a name: no subheading that restates it, no sentence saying what
    the feature does, no footer saying how it works, no guide text walking
