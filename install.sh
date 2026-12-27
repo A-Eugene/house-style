@@ -8,24 +8,9 @@ cp SKILL.md "$dest"/
 rm -rf "$dest/hooks" "$dest/.claude-plugin"
 echo "installed: $dest"
 
-# Auto-update: update.sh runs at every Claude Code session start and reinstalls from
-# the source repo's main, with this same command, when main has moved past this install.
-cp update.sh "$dest"/
-git remote get-url origin > "$dest/.source" 2>/dev/null || echo "https://github.com/A-Eugene/house-style" > "$dest/.source"
-commit=$(git rev-parse HEAD 2>/dev/null) || commit=
-[ -z "$(git status --porcelain 2>/dev/null)" ] || commit="$commit-dirty"
-echo "$commit" > "$dest/.commit"
-echo "./install.sh${*:+$(printf ' %q' "$@")}" > "$dest/.install"
-/usr/bin/env python3 - "$HOME/.claude/settings.json" "\"$dest/update.sh\"" <<'HOOK'
-import json, os, sys
-path, cmd = sys.argv[1:3]
-d = json.load(open(path)) if os.path.exists(path) else {}
-starts = d.setdefault("hooks", {}).setdefault("SessionStart", [])
-if not any(h.get("command") == cmd for e in starts for h in e.get("hooks", [])):
-    starts.append({"hooks": [{"type": "command", "command": cmd}]})
-    json.dump(d, open(path, "w"), indent=2)
-    print(f"registered: {cmd} in {path}")
-HOOK
+# Auto-update: ~/.claude/skill-updates/update.sh reinstalls this skill with this same command
+# when the source repository's main has moved past this install.
+bash update.sh register "$dest" "$@"
 
 # --hooks also installs retroactive-guard.sh, which warns when text written into a
 # file narrates a change instead of stating what is true now (rule 4), and

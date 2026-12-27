@@ -21,7 +21,7 @@ load block from "Where it works" to your global instructions.
 in `~/.claude/settings.json`. It warns when text written into a file narrates a
 change instead of stating what is true now, which is rule 4.
 
-`install.sh` also registers `update.sh` as a SessionStart hook. At each session start it checks GitHub, and when `main` has moved past the installed commit it reinstalls in the background with the same command. The new version loads in the next session. An install from uncommitted or unpushed changes is left alone.
+`install.sh` also turns on auto-update, through one hook that serves every skill installed this way (`~/.claude/skill-updates/update.sh`). When a session starts or you send a message, it checks GitHub in the background, at most once every 10 minutes per machine. When `main` has moved past the installed commit, it reinstalls with the same command. The next message in an open session tells Claude to load the skill again if its text changed. An install from uncommitted or unpushed changes is left alone. The result of the last check is in `~/.claude/skill-updates/log`.
 
 On claude.ai, zip a folder named `house-style` that holds `SKILL.md`, and upload it
 under Settings › Customize › Skills.
